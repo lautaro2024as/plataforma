@@ -32,7 +32,7 @@ Abrí `http://127.0.0.1:8000/`.
 - Formularios POST protegidos con CSRF y control de permisos en las vistas.
 
 ## Límites que deben conocerse
-- El checkout local es una simulación para desarrollo. En `DJANGO_DEBUG=false` está bloqueado: no existe todavía integración real de Mercado Pago ni confirmación por webhook.
+- El checkout local es una simulación para desarrollo, controlada por `ARG_GAMES_DEMO_CHECKOUT_ENABLED`. En producción debe estar en `false` (valor predeterminado cuando `DJANGO_DEBUG=false`): no existe todavía integración real de Mercado Pago ni confirmación por webhook.
 - La revisión en cuarentena no sustituye un análisis antimalware. No habilites descargas públicas de ejecutables hasta implementar escaneo y descarga autorizada.
 - El correo usa consola en desarrollo; configurar SMTP y `ARG_GAMES_SUPPORT_EMAIL` para enviar soporte.
 - Para producción faltan proveedor de pagos/webhooks, almacenamiento y descargas seguras, HTTPS, secretos, base de datos de producción, correo y análisis antimalware.

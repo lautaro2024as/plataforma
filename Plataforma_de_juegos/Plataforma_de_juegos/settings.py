@@ -142,4 +142,7 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "true").strip().lower() in {"1", "true", "yes", "on"}
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "no-reply@arggames.local")
 ARG_GAMES_SUPPORT_EMAIL = os.environ.get("ARG_GAMES_SUPPORT_EMAIL", "")
+ARG_GAMES_DEMO_CHECKOUT_ENABLED = os.environ.get(
+    "ARG_GAMES_DEMO_CHECKOUT_ENABLED", "true" if DEBUG else "false"
+).strip().lower() in {"1", "true", "yes", "on"}
 STATIC_ROOT = BASE_DIR / "staticfiles"

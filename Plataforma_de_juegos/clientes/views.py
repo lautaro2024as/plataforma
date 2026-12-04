@@ -253,7 +253,7 @@ def carrito_eliminar(request, index):
 def checkout(request):
     # El pedido de prueba solo está disponible en desarrollo: nunca simular cobros
     # ni emitir claves en producción sin confirmación de una pasarela real.
-    if not settings.DEBUG:
+    if not getattr(settings, "ARG_GAMES_DEMO_CHECKOUT_ENABLED", settings.DEBUG):
         messages.error(request, "Los pagos reales todavía no están configurados. No se procesó el pedido.")
         return redirect("clientes:carrito")
     profile = _profile(request.user)

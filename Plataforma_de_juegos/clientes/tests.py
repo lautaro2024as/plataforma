@@ -1,7 +1,7 @@
 from decimal import Decimal
 
 from django.contrib.auth.models import User
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from administrador.models import DetallePedido, Juego, LicenciaCompra, Pedido, PerfilUsuario
@@ -127,6 +127,21 @@ class ClienteWorkflowTests(TestCase):
         self.assertEqual(CarritoItem.objects.filter(perfil=self.player_profile).count(), 2)
         self.game.refresh_from_db()
         self.assertEqual(self.game.stock, 5)
+
+
+    @override_settings(ARG_GAMES_DEMO_CHECKOUT_ENABLED=False)
+    def test_checkout_is_blocked_when_demo_payments_are_disabled(self):
+        self.client.force_login(self.player_user)
+        cart_item = CarritoItem.objects.create(
+            perfil=self.player_profile, juego=self.game, cantidad=1
+        )
+        response = self.client.post(reverse("clientes:checkout"))
+        self.assertRedirects(response, reverse("clientes:carrito"))
+        self.assertFalse(Pedido.objects.filter(usuario=self.player_profile).exists())
+        self.assertTrue(CarritoItem.objects.filter(pk=cart_item.pk).exists())
+        self.assertFalse(
+            LicenciaCompra.objects.filter(jugador=self.player_profile, origen="compra").exists()
+        )
 
     def test_user_cannot_view_another_users_order(self):
         self.client.force_login(self.player_user)
