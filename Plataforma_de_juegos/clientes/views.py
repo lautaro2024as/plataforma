@@ -2,6 +2,7 @@ import secrets
 from datetime import date
 from decimal import Decimal
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -117,6 +118,7 @@ def login_view(request):
         messages.error(request, "Correo o contraseña incorrectos.")
         return redirect("/usuarios/autenticacion/?tab=login")
     login(request, authenticated)
+    request.session.set_expiry(60 * 60 * 24 * 14 if request.POST.get("remember_me") else 0)
     messages.success(request, f"Bienvenido a ARG GAMES, {authenticated.username}.")
     return redirect("administrador:catalogo")
 
@@ -176,9 +178,27 @@ def register_developer(request):
         for error in exc.messages:
             messages.error(request, error)
         return redirect("/usuarios/autenticacion/?tab=regDev")
+    birth = request.POST.get("fecha_nacimiento", "").strip()
+    if not birth:
+        messages.error(request, "Indicá tu fecha de nacimiento.")
+        return redirect("/usuarios/autenticacion/?tab=regDev")
+    try:
+        birth_date = date.fromisoformat(birth)
+        if birth_date > date.today():
+            raise ValueError
+    except ValueError:
+        messages.error(request, "La fecha de nacimiento no es válida.")
+        return redirect("/usuarios/autenticacion/?tab=regDev")
+
     with transaction.atomic():
         user = User.objects.create_user(username=candidate.username, email=email, password=password)
-        PerfilUsuario.objects.create(usuario=user, rol="desarrollador", nombre_estudio=studio, tax_id=tax_id)
+        PerfilUsuario.objects.create(
+            usuario=user,
+            rol="desarrollador",
+            nombre_estudio=studio,
+            tax_id=tax_id,
+            fecha_nacimiento=birth_date,
+        )
     login(request, user)
     messages.success(request, f'Estudio "{studio}" registrado como desarrollador.')
     return redirect("administrador:catalogo")
@@ -231,6 +251,11 @@ def carrito_eliminar(request, index):
 @login_required
 @require_POST
 def checkout(request):
+    # El pedido de prueba solo está disponible en desarrollo: nunca simular cobros
+    # ni emitir claves en producción sin confirmación de una pasarela real.
+    if not settings.DEBUG:
+        messages.error(request, "Los pagos reales todavía no están configurados. No se procesó el pedido.")
+        return redirect("clientes:carrito")
     profile = _profile(request.user)
     if _banned(request.user) or not profile or profile.rol not in ("jugador", "desarrollador"):
         messages.error(request, "Esta cuenta no puede realizar compras.")
