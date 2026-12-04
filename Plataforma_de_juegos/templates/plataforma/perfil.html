@@ -1,19 +1,75 @@
 {% extends "plataforma/base.html" %}
-{% block title %}ARG GAMES - Mi perfil{% endblock %}
+{% block title %}Mi perfil — ARG Games{% endblock %}
 {% block content %}
-<main class="relative z-10 max-w-3xl mx-auto px-4 py-10 w-full">
-  <div class="glass-panel rounded-3xl p-6 sm:p-8">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <div><h1 class="text-3xl font-black text-white">Mi perfil</h1><p class="text-sm text-slate-400 mt-1">Datos personales de {{ request.user.username }}</p></div>
-      <a href="{% url 'clientes:pedidos' %}" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold">Mis pedidos</a>
-    </div>
-    {% if messages %}<div class="space-y-2 mb-5">{% for message in messages %}<div class="glass-panel rounded-xl px-4 py-3 text-xs font-semibold {% if message.tags == 'success' %}text-emerald-200 border border-emerald-500/30 bg-emerald-500/10{% elif message.tags == 'error' %}text-red-200 border border-red-500/30 bg-red-500/10{% elif message.tags == 'warning' %}text-amber-200 border border-amber-500/30 bg-amber-500/10{% else %}text-cyan-100 border border-cyan-500/20 bg-cyan-500/10{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}
-    <form method="post" class="space-y-4">{% csrf_token %}
-      {% for field in form %}
-        <div><label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-slate-300 mb-1">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="text-sm text-red-300">{{ field.errors|join:", " }}</p>{% endif %}</div>
-      {% endfor %}
-      <button class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-black">Guardar perfil</button>
-    </form>
+<header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <a href="{% url 'administrador:catalogo' %}" class="font-headline text-xl">ARG Games</a>
+    <nav class="flex flex-wrap items-center gap-4 text-sm">
+      <a href="{% url 'administrador:catalogo' %}" class="text-dark-secondary">Tienda</a>
+      {% if perfil %}<a href="{% url 'clientes:biblioteca' %}" class="text-dark-secondary">Biblioteca</a>{% endif %}
+      {% if role_label == "Desarrollador" %}<a href="{% url 'desarrollador:panel' %}" class="text-dark-secondary">Estudio</a>{% endif %}
+      {% if role_label == "Administrador" %}<a href="{% url 'administrador:panel' %}" class="text-dark-secondary">Panel admin</a>{% endif %}
+      {% if role_label == "Dios" %}<a href="{% url 'dios:dashboard' %}" class="text-amber-300">Modo Dios</a><a href="{% url 'dios:consultas' %}" class="text-amber-300">Consultas</a>{% endif %}
+    </nav>
   </div>
+</header>
+<main class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+  <section class="relative overflow-hidden rounded-2xl border border-slate-600 bg-gradient-to-r from-slate-800 via-slate-900 to-cyan-950 p-6 sm:p-8">
+    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-400 via-transparent to-transparent"></div>
+    <div class="relative flex flex-wrap items-end gap-5">
+      <div class="h-24 w-24 rounded-2xl border-4 border-slate-500 bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center text-5xl font-black text-white shadow-xl">{{ profile_initial }}</div>
+      <div class="flex-1 min-w-[220px]">
+        <p class="text-xs uppercase tracking-[0.2em] text-cyan-200">Perfil de ARG Games</p>
+        <h1 class="font-headline text-3xl sm:text-4xl text-white">{{ request.user.username }}</h1>
+        <p class="mt-1 text-slate-300">{{ role_label }} · Miembro desde {{ member_since|date:"F Y" }}</p>
+      </div>
+      <span class="rounded-full border border-cyan-300/40 bg-cyan-300/10 px-4 py-2 text-sm font-bold text-cyan-100">{{ role_label }}</span>
+    </div>
+  </section>
+
+  <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Juegos en biblioteca</p><strong class="font-headline text-3xl">{{ library_count }}</strong></article>
+    {% if role_label == "Desarrollador" %}
+      <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Juegos del estudio</p><strong class="font-headline text-3xl">{{ developer_games_count }}</strong></article>
+      <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Publicados</p><strong class="font-headline text-3xl text-emerald-300">{{ published_games_count }}</strong></article>
+    {% elif role_label == "Administrador" %}
+      <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Permisos asignados</p><strong class="font-headline text-3xl">{{ permission_count }}</strong></article>
+    {% elif role_label == "Dios" %}
+      <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Nivel de cuenta</p><strong class="font-headline text-xl text-amber-300">Acceso maestro</strong></article>
+    {% else %}
+      <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Pedidos realizados</p><strong class="font-headline text-3xl">{{ perfil.pedidos.count }}</strong></article>
+    {% endif %}
+    <article class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Estado de cuenta</p><strong class="font-headline text-xl {% if perfil and perfil.baneado %}text-red-300{% else %}text-emerald-300{% endif %}">{% if perfil and perfil.baneado %}Restringida{% else %}Activa{% endif %}</strong></article>
+  </section>
+
+  {% if role_label == "Desarrollador" %}
+    <section class="arg-card p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><p class="text-xs uppercase tracking-widest text-dark-secondary">Perfil de desarrollador</p><h2 class="font-headline text-2xl">{{ perfil.nombre_estudio|default:request.user.username }}</h2></div><a class="arg-btn" href="{% url 'desarrollador:panel' %}">Abrir panel del estudio</a></div>
+      <div class="divide-y divide-dark-outline-variant">{% for game in developer_games %}<div class="flex justify-between gap-3 py-3"><span>{{ game.titulo }}</span><span class="text-sm text-dark-on-surface-variant">{{ game.get_estado_display }}</span></div>{% empty %}<p class="text-sm text-dark-on-surface-variant">Todavía no hay juegos publicados desde este perfil.</p>{% endfor %}</div>
+    </section>
+  {% elif role_label == "Administrador" %}
+    <section class="arg-card p-6"><p class="text-xs uppercase tracking-widest text-dark-secondary">Panel de moderación</p><h2 class="font-headline text-2xl mt-1">Administrador especial</h2><p class="text-dark-on-surface-variant mt-2">Los permisos de esta cuenta son asignados y controlados por Modo Dios.</p><a class="arg-btn mt-4" href="{% url 'administrador:panel' %}">Abrir panel de administración</a></section>
+  {% elif role_label == "Dios" %}
+    <section class="arg-card border-amber-700/50 p-6"><p class="text-xs uppercase tracking-widest text-amber-300">Cuenta maestra</p><h2 class="font-headline text-2xl text-amber-100 mt-1">Control global de ARG Games</h2><p class="text-dark-on-surface-variant mt-2">Este perfil corresponde a una cuenta Dios o superusuario.</p><div class="flex flex-wrap gap-3 mt-4"><a class="arg-btn" href="{% url 'dios:dashboard' %}">Abrir Modo Dios</a><a class="arg-btn arg-btn-secondary" href="{% url 'dios:consultas' %}">Ver consultas{% if consultas_no_leidas %} ({{ consultas_no_leidas }}){% endif %}</a></div></section>
+  {% else %}
+    <section class="arg-card p-6"><p class="text-xs uppercase tracking-widest text-dark-secondary">Perfil de jugador</p><h2 class="font-headline text-2xl mt-1">Tu colección gamer</h2><p class="text-dark-on-surface-variant mt-2">Tus compras y descargas están disponibles únicamente para tu cuenta.</p><a class="arg-btn mt-4" href="{% url 'clientes:biblioteca' %}">Abrir biblioteca</a></section>
+  {% endif %}
+
+  {% if form %}
+    <section class="arg-card p-6 sm:p-8">
+      <h2 class="font-headline text-xl mb-1">Datos personales</h2>
+      <p class="text-sm text-dark-on-surface-variant mb-5">Esta información solo se usa para tu cuenta y no aparece en perfiles públicos.</p>
+      <form method="post" class="grid sm:grid-cols-2 gap-4">{% csrf_token %}
+        {% for field in form %}
+          <label class="block text-sm {% if field.name == 'direccion' %}sm:col-span-2{% endif %}">{{ field.label }}{{ field.as_widget|default:'' }}
+            {% if field.errors %}<span class="block text-red-300 mt-1">{{ field.errors|join:", " }}</span>{% endif %}
+          </label>
+        {% endfor %}
+        <button class="arg-btn sm:col-span-2">Guardar perfil</button>
+      </form>
+    </section>
+  {% else %}
+    <p class="text-xs text-dark-on-surface-variant">Esta cuenta de superusuario no tiene un perfil de datos personales asociado.</p>
+  {% endif %}
 </main>
 {% endblock %}

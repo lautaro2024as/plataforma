@@ -1,0 +1,46 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Mensajes de contacto — ARG Games{% endblock %}
+{% block content %}
+<main class="max-w-6xl mx-auto px-4 py-10 space-y-6">
+  <header>
+    <p class="text-xs uppercase tracking-widest text-dark-secondary font-bold">Administración</p>
+    <h1 class="font-headline text-3xl">Mensajes de contacto</h1>
+    <p class="text-dark-on-surface-variant mt-2">Consultas recibidas, ordenadas de la más reciente a la más antigua.</p>
+  </header>
+  <section class="arg-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-dark-outline-variant bg-dark-surface-container text-dark-on-surface-variant">
+          <tr><th class="p-4">Fecha</th><th class="p-4">Remitente</th><th class="p-4">Mensaje</th></tr>
+        </thead>
+        <tbody>
+          {% for mensaje in page_obj %}
+            <tr class="border-b border-dark-outline-variant/60 align-top">
+              <td class="p-4 whitespace-nowrap">{{ mensaje.fecha_envio|date:"d/m/Y H:i" }}</td>
+              <td class="p-4 min-w-48"><strong>{{ mensaje.nombre }}</strong><a class="block text-dark-secondary underline" href="mailto:{{ mensaje.email }}">{{ mensaje.email }}</a></td>
+              <td class="p-4 min-w-72 whitespace-pre-line break-words">{{ mensaje.mensaje }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" class="p-8 text-center text-dark-on-surface-variant">Todavía no hay mensajes de contacto.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% if page_obj.paginator.count %}
+    <nav class="flex flex-wrap items-center justify-between gap-3" aria-label="Paginación de mensajes">
+      {% if page_obj.has_previous %}
+        <a class="arg-btn arg-btn-secondary" href="?page={{ page_obj.previous_page_number }}">Anterior</a>
+      {% else %}
+        <span class="arg-btn arg-btn-secondary opacity-50" aria-disabled="true">Anterior</span>
+      {% endif %}
+      <span class="text-sm text-dark-on-surface-variant">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="arg-btn arg-btn-secondary" href="?page={{ page_obj.next_page_number }}">Siguiente</a>
+      {% else %}
+        <span class="arg-btn arg-btn-secondary opacity-50" aria-disabled="true">Siguiente</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+</main>
+{% endblock %}

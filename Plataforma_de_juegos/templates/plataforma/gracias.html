@@ -1,0 +1,12 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Mensaje recibido — ARG Games{% endblock %}
+{% block content %}
+<main class="max-w-2xl mx-auto px-4 py-20 text-center">
+  <section class="arg-card p-8 sm:p-12">
+    <span class="material-symbols-outlined text-6xl text-emerald-300">mark_email_read</span>
+    <h1 class="font-headline text-3xl mt-4">¡Gracias por escribirnos!</h1>
+    <p class="text-dark-on-surface-variant mt-3">Tu mensaje quedó registrado. Si incluiste un correo válido, te enviaremos una confirmación.</p>
+    <a class="arg-btn mt-6" href="{% url 'administrador:catalogo' %}">Volver a la tienda</a>
+  </section>
+</main>
+{% endblock %}

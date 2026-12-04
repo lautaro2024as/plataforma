@@ -1,53 +1,198 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="es" class="dark arg-html">
+<html lang="es" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}ARG GAMES — Tienda de videojuegos{% endblock %}</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            cyan: '#06b6d4',
-                            purple: '#8b5cf6',
-                            gold: '#eab308',
-                            dark: '#0b0f19',
-                            card: '#111827',
-                            border: '#1f2937'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/arg-games.css' %}">
-    {% block extra_head %}{% endblock %}
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141214">
+  <link rel="icon" type="image/x-icon" href="{% static 'administrador/img/favicon.ico' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+  <title>{% block title %}ARG Games — Tienda anime e indie{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#E03239',
+        'god-gold': '#D97706',
+        'on-god-gold': '#2A2A2A',
+        'god-surface': '#291E0B',
+        'on-god-surface': '#FDE68A',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'light-primary': '#A10019',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C81E2B',
+        'light-on-primary-container': '#FFDEDB',
+        'light-secondary': '#A73A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD651E',
+        'light-on-secondary-container': '#571A00',
+        'light-tertiary': '#005473',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#271716',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F1D3D1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FFE1DF',
+        'light-surface-container-highest': '#FADCD9',
+        'light-on-surface': '#271716',
+        'light-surface-variant': '#FFDAD7',
+        'light-on-surface-variant': '#5B403E',
+        'light-outline': '#906F6D',
+        'light-outline-variant': '#E4BDBB',
+        'dark-primary': '#C81E2B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#E03239',
+        'dark-on-primary-container': '#060606',
+        'dark-secondary': '#FF8C5D',
+        'dark-on-secondary': '#370E00',
+        'dark-secondary-container': '#A73A00',
+        'dark-on-secondary-container': '#FFDBCE',
+        'dark-tertiary': '#FFB3AE',
+        'dark-on-tertiary': '#410005',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141214',
+        'dark-on-background': '#F5ECEB',
+        'dark-surface': '#141214',
+        'dark-surface-dim': '#100E10',
+        'dark-surface-container-lowest': '#1A1719',
+        'dark-surface-container-low': '#211D1F',
+        'dark-surface-container': '#282326',
+        'dark-surface-container-high': '#322C2F',
+        'dark-surface-container-highest': '#3D3539',
+        'dark-on-surface': '#F5ECEB',
+        'dark-surface-variant': '#3D3539',
+        'dark-on-surface-variant': '#D4C2C0',
+        'dark-outline': '#9E8B89',
+        'dark-outline-variant': '#493E3D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Rubik"', 'sans-serif'],
+        'headline': ['"Rubik"', 'sans-serif'],
+        'title': ['"Rubik"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Reddit+Mono:wght@500&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;overflow:hidden;white-space:nowrap;vertical-align:middle}
+    html{scroll-behavior:smooth} body{min-height:100vh}
+    .arg-message{border:1px solid #493e3d;background:#211d1f;padding:12px 16px;border-radius:12px;margin:12px auto;max-width:1280px;font:500 14px Outfit,sans-serif}
+    .arg-message.success{border-color:#047857;color:#a7f3d0} .arg-message.error{border-color:#b91c1c;color:#fecaca} .arg-message.warning{border-color:#d97706;color:#fde68a}
+    .arg-field{width:100%;background-color:#090909!important;border:1px solid #493e3d;border-radius:12px;color:#f5eceb!important;padding:11px 13px;font:14px Outfit,sans-serif;caret-color:#f5eceb}
+    .arg-field::placeholder{color:#a8a29e;opacity:1}
+    .arg-field:-webkit-autofill,.arg-field:-webkit-autofill:hover,.arg-field:-webkit-autofill:focus,.arg-field:-webkit-autofill:active{-webkit-text-fill-color:#f5eceb!important;-webkit-box-shadow:0 0 0 1000px #090909 inset!important}
+    .arg-field:focus{outline:none;border-color:#c81e2b;box-shadow:0 0 0 2px #c81e2b33}
+    .arg-card{background:#1a1719;border:1px solid #493e3d;border-radius:16px}
+    .arg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;background:#c81e2b;color:#fff;padding:10px 16px;font:600 14px Outfit,sans-serif;transition:background .12s ease,transform .12s ease}
+    .arg-btn:hover{background:#e03239} .arg-btn:active{transform:scale(.98)}
+    .arg-btn-secondary{background:#282326;color:#f5eceb;border:1px solid #493e3d} .arg-btn-secondary:hover{background:#322c2f}
+    .arg-btn-danger{background:#7f1d1d;color:#fee2e2} .arg-btn-success{background:#047857;color:white}
+  </style>
+  {% block extra_head %}{% endblock %}
 </head>
-<body
-    class="arg-theme min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-cyan-400 selection:text-black overflow-x-hidden"
-    data-active-view="{{ active_view|default:'store' }}"
->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div class="ambient-blob ambient-cyan"></div>
-        <div class="ambient-blob ambient-purple"></div>
-        <div class="ambient-blob ambient-gold"></div>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary selection:text-white">
+  {% if es_dios %}<a href="{% url 'dios:consultas' %}" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-amber-400 px-5 py-3 font-semibold text-slate-950 shadow-xl hover:bg-amber-300"><span class="material-symbols-outlined">support_agent</span>Consultas{% if consultas_no_leidas %}<span class="rounded-full bg-slate-950 px-2 py-0.5 text-xs text-amber-300">{{ consultas_no_leidas }}</span>{% endif %}</a>{% endif %}
+  {% if messages %}<div id="django-messages" class="px-4 pt-3">{% for message in messages %}<div class="arg-message {% if message.tags %}{{ message.tags }}{% endif %}" data-toast-level="{{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+  <footer class="mt-12 border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-4 lg:px-8 py-6 flex flex-wrap items-center justify-between gap-4 text-sm text-dark-on-surface-variant">
+      <span>© {% now 'Y' %} ARG Games</span>
+      <nav class="flex flex-wrap gap-x-5 gap-y-2">
+        <a href="{% url 'administrador:contacto' %}" class="hover:text-dark-secondary">Contacto</a>
+        <a href="{% url 'administrador:politica_privacidad' %}" class="hover:text-dark-secondary">Política de privacidad</a>
+        <a href="{% url 'administrador:terminos_condiciones' %}" class="hover:text-dark-secondary">Términos y condiciones</a>
+        {% if user.is_authenticated and user.is_staff %}<a href="{% url 'administrador:listar_mensajes' %}" class="hover:text-dark-secondary">Mensajes de contacto</a>{% endif %}
+      </nav>
     </div>
-
-    {% block content %}{% endblock %}
-
-    <script src="{% static 'js/arg-games.js' %}" defer></script>
-    {% block extra_scripts %}{% endblock %}
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+  <script>
+    (function () {
+      if (!window.jQuery || !window.toastr) return;
+      window.toastr.options = {
+        closeButton: true,
+        newestOnTop: true,
+        positionClass: "toast-top-right",
+        timeOut: 5000
+      };
+      window.jQuery(function ($) {
+        $("[data-toast-level]").each(function () {
+          var level = $(this).data("toast-level");
+          var display = window.toastr[level] || window.toastr.info;
+          display.call(window.toastr, $(this).text().trim());
+          $(this).remove();
+        });
+        $("#django-messages:empty").remove();
+      });
+    })();
+  </script>
+  <script src="{% static 'js/arg-games-new.js' %}?v=auth-role-2" defer></script>
+  {% block extra_scripts %}{% endblock %}
 </body>
 </html>

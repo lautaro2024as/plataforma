@@ -28,7 +28,7 @@ def dashboard(request):
         request,
         "plataforma/dios/dashboard.html",
         {
-            "dios_cuenta": DiosCuenta.objects.get(usuario=request.user),
+            "dios_cuenta": DiosCuenta.objects.filter(usuario=request.user).first(),
             "admins": admins,
             "usuarios": users,
             "juegos": games,

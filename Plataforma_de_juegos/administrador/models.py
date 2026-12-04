@@ -18,6 +18,8 @@ class PerfilUsuario(models.Model):
     telefono = models.CharField(max_length=30, blank=True)
     direccion = models.CharField(max_length=255, blank=True)
     ciudad = models.CharField(max_length=100, blank=True)
+    fecha_aceptacion_legal = models.DateTimeField(null=True, blank=True)
+    version_legal_aceptada = models.CharField(max_length=20, blank=True)
     strikes = models.PositiveSmallIntegerField(default=0)
     baneado = models.BooleanField(default=False)
 
@@ -78,6 +80,12 @@ class Pedido(models.Model):
     estado = models.CharField(max_length=20, choices=ESTADOS, default="pendiente")
     fecha_creacion = models.DateTimeField(auto_now_add=True)
     total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    currency_id = models.CharField(max_length=3, default="USD")
+    mercadopago_preference_id = models.CharField(max_length=100, blank=True)
+    mercadopago_payment_id = models.CharField(
+        max_length=100, blank=True, null=True, unique=True
+    )
+    mercadopago_payment_status = models.CharField(max_length=40, blank=True)
 
     class Meta:
         ordering = ("-fecha_creacion", "-pk")
@@ -118,10 +126,48 @@ class LicenciaCompra(models.Model):
         Pedido, on_delete=models.SET_NULL, null=True, blank=True, related_name="licencias"
     )
     edicion = models.CharField(max_length=20, default="Estándar")
-    clave = models.CharField(max_length=40, unique=True)
+    clave = models.CharField(max_length=40, unique=True, null=True, blank=True)
     origen = models.CharField(max_length=20, choices=ORIGENES, default="compra")
     fecha_compra = models.DateTimeField(auto_now_add=True)
     monto_pagado = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
 
     def __str__(self):
         return f"{self.juego.titulo} - {self.edicion} - {self.jugador.usuario.username}"
+
+
+class ConsultaSoporte(models.Model):
+    usuario = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="consultas_soporte",
+    )
+    remitente = models.EmailField()
+    categoria = models.CharField(max_length=80)
+    referencia = models.CharField(max_length=120, blank=True)
+    asunto = models.CharField(max_length=160)
+    mensaje = models.TextField()
+    fecha_creacion = models.DateTimeField(auto_now_add=True)
+    leida = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ("leida", "-fecha_creacion", "-pk")
+
+    def __str__(self):
+        return f"Consulta #{self.pk}: {self.asunto}"
+
+
+class MensajeContacto(models.Model):
+    nombre = models.CharField(max_length=120)
+    email = models.EmailField()
+    mensaje = models.TextField()
+    fecha_envio = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-fecha_envio", "-pk")
+        verbose_name = "mensaje de contacto"
+        verbose_name_plural = "mensajes de contacto"
+
+    def __str__(self):
+        return f"Contacto de {self.nombre} ({self.fecha_envio:%Y-%m-%d})"

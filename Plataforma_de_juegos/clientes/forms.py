@@ -17,8 +17,11 @@ class PerfilUsuarioForm(forms.ModelForm):
         model = PerfilUsuario
         fields = ("telefono", "direccion", "ciudad", "fecha_nacimiento")
         widgets = {
-            "telefono": forms.TextInput(attrs={"autocomplete": "tel"}),
-            "direccion": forms.TextInput(attrs={"autocomplete": "street-address"}),
-            "ciudad": forms.TextInput(attrs={"autocomplete": "address-level2"}),
-            "fecha_nacimiento": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
+            "telefono": forms.TextInput(attrs={"class": "arg-field mt-1", "autocomplete": "tel"}),
+            "direccion": forms.TextInput(attrs={"class": "arg-field mt-1", "autocomplete": "street-address"}),
+            "ciudad": forms.TextInput(attrs={"class": "arg-field mt-1", "autocomplete": "address-level2"}),
+            "fecha_nacimiento": forms.DateInput(
+                attrs={"class": "arg-field mt-1", "type": "date"},
+                format="%Y-%m-%d",
+            ),
         }

@@ -21,6 +21,10 @@ PERMISOS = {
 def is_dios(user):
     if not getattr(user, "is_authenticated", False):
         return False
+    if not getattr(user, "is_active", False):
+        return False
+    if getattr(user, "is_superuser", False):
+        return True
     return DiosCuenta.objects.filter(usuario=user, activo=True).exists()
 
 

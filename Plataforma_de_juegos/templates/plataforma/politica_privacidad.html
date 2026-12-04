@@ -1,0 +1,46 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Política de privacidad — ARG Games{% endblock %}
+{% block content %}
+<main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+  <header>
+    <p class="text-xs uppercase tracking-widest text-dark-secondary font-bold">Marco legal · Argentina</p>
+    <h1 class="font-headline text-3xl sm:text-4xl">Política de privacidad</h1>
+    <p class="text-sm text-dark-on-surface-variant mt-2">Información sobre el tratamiento de datos personales en ARG Games.</p>
+    <p class="text-xs text-dark-on-surface-variant mt-1">Versión 1.1</p>
+  </header>
+  <section class="arg-card p-6 sm:p-8 space-y-5 leading-7 text-dark-on-surface-variant">
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">1. Responsable y alcance</h2>
+      <p>ARG Games administra esta plataforma de videojuegos y es responsable del tratamiento de los datos personales que las personas usuarias proporcionan en el sitio. Esta política se interpreta de acuerdo con la Ley 25.326 de Protección de los Datos Personales y su normativa complementaria.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">2. Datos que recopilamos</h2>
+      <p>Podemos tratar los datos necesarios para crear y mantener una cuenta, gestionar compras y biblioteca, prevenir usos indebidos y responder consultas. El formulario de contacto solicita nombre, correo electrónico y mensaje; también puede recibir una categoría o referencia voluntaria para entender mejor el caso. Si no se proporcionan los tres datos obligatorios, no podremos registrar ni responder la consulta.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">3. Consentimiento informado (artículos 5 y 6)</h2>
+      <p>La creación de una cuenta y el envío del formulario de contacto requieren que la persona marque expresamente que leyó esta política y acepta el tratamiento de los datos necesarios para esas funciones. El consentimiento es expreso e informado, conforme a los artículos 5 y 6. Antes de continuar, se informa quién trata los datos, qué datos se solicitan, con qué finalidad, cuáles son obligatorios y qué sucede si no se proporcionan. Si no se acepta el tratamiento necesario, no se podrá crear la cuenta ni enviar la consulta.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">4. Finalidad y conservación</h2>
+      <p>Usamos los datos para administrar cuentas y licencias, procesar operaciones solicitadas, responder consultas, brindar soporte, proteger el servicio y cumplir obligaciones legales. No vendemos datos personales. Conservamos cada dato solo durante el tiempo necesario para esas finalidades o el exigido por ley; después se elimina o anonimiza cuando corresponda.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">5. Comunicación y seguridad</h2>
+      <p>El acceso se limita a quienes necesitan los datos para operar la plataforma y atender solicitudes. Proveedores de alojamiento, correo o infraestructura pueden procesar información siguiendo instrucciones de ARG Games y con medidas de seguridad razonables. Si se realiza una compra, Mercado Pago procesa el pago conforme a sus propias políticas; ARG Games no solicita ni almacena números de tarjeta ni códigos de seguridad. No se publican los datos de contacto de quienes escriben. Aplicamos controles técnicos y organizativos, aunque ningún sistema conectado a Internet puede garantizar seguridad absoluta.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">6. Derechos ARCO: acceso, rectificación, actualización y supresión</h2>
+      <p>La persona titular puede solicitar acceso a sus datos conforme al artículo 14 de la Ley 25.326 y pedir su rectificación, actualización o supresión conforme al artículo 16. El acceso es gratuito con la periodicidad prevista por la ley; las solicitudes de rectificación, actualización o supresión deben atenderse dentro de los plazos legales. Para ejercer estos derechos, utilizá el <a class="text-dark-secondary underline" href="{% url 'administrador:contacto' %}">formulario de contacto</a> e indicá qué acción solicitás. Podemos pedir información razonable para verificar identidad y proteger la cuenta.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">7. Órgano de control</h2>
+      <p>La Agencia de Acceso a la Información Pública (AAIP) es el órgano de control de la Ley 25.326. Las personas titulares pueden presentar ante ella reclamos relacionados con la protección de sus datos personales o el ejercicio de sus derechos.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">8. Cambios</h2>
+      <p>Podemos actualizar esta política para reflejar cambios en el servicio o en la normativa. Publicaremos la versión vigente en esta página.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

@@ -4,6 +4,8 @@ from administrador.models import Juego
 
 
 class PublicarJuegoForm(forms.ModelForm):
+    archivo_exe = forms.FileField(required=True)
+
     class Meta:
         model = Juego
         fields = [
@@ -15,7 +17,6 @@ class PublicarJuegoForm(forms.ModelForm):
             "imagen_url",
             "descripcion",
             "calificacion",
-            "tipo_clave",
             "etiqueta_mas_18",
             "archivo_exe",
         ]

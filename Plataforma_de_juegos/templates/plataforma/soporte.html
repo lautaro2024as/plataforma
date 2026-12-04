@@ -1,0 +1,61 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Contacto — ARG Games{% endblock %}
+{% block content %}
+<main class="max-w-3xl mx-auto px-4 py-10 space-y-8">
+  <div>
+    <p class="text-xs tracking-widest uppercase text-dark-secondary font-bold">Centro de ayuda</p>
+    <h1 class="font-headline text-3xl">¿En qué podemos ayudarte?</h1>
+    <p class="text-dark-on-surface-variant mt-2">Reportá problemas de cuenta, compras, juegos o desarrolladores.</p>
+  </div>
+  <section class="arg-card p-6">
+    <p class="text-sm text-dark-on-surface-variant mb-5">Dejanos tus datos y el equipo de ARG Games recibirá tu consulta.</p>
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block text-sm">{{ form.nombre.label }}{{ form.nombre }}
+          {% if form.nombre.errors %}<span class="block text-red-300 mt-1">{{ form.nombre.errors|striptags }}</span>{% endif %}
+        </label>
+        <label class="block text-sm">{{ form.email.label }}{{ form.email }}
+          {% if form.email.errors %}<span class="block text-red-300 mt-1">{{ form.email.errors|striptags }}</span>{% endif %}
+        </label>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="block text-sm">{{ form.category.label }}{{ form.category }}</label>
+        <label class="block text-sm">{{ form.reference.label }}{{ form.reference }}</label>
+      </div>
+      <label class="block text-sm">{{ form.subject.label }}{{ form.subject }}
+        {% if form.subject.errors %}<span class="block text-red-300 mt-1">{{ form.subject.errors|striptags }}</span>{% endif %}
+      </label>
+      <label class="block text-sm">{{ form.mensaje.label }}{{ form.mensaje }}
+        {% if form.mensaje.errors %}<span class="block text-red-300 mt-1">{{ form.mensaje.errors|striptags }}</span>{% endif %}
+      </label>
+      <label class="flex items-start gap-2 text-sm text-dark-on-surface-variant">
+        {{ form.acepta_privacidad }}
+        <span>{{ form.acepta_privacidad.label }} <a class="text-dark-secondary underline" href="{% url 'administrador:politica_privacidad' %}" target="_blank" rel="noopener">Leer política</a>
+          {% if form.acepta_privacidad.errors %}<span class="block text-red-300 mt-1">{{ form.acepta_privacidad.errors|striptags }}</span>{% endif %}
+        </span>
+      </label>
+      <button class="arg-btn"><span class="material-symbols-outlined">send</span>Enviar mensaje a soporte</button>
+    </form>
+  </section>
+  <section class="arg-card p-6 space-y-3">
+    <div>
+      <p class="text-xs uppercase tracking-widest text-dark-secondary font-bold">Punto de referencia</p>
+      <h2 class="font-headline text-xl">Galería Jardín · Florida 537, CABA</h2>
+      <p class="text-sm text-dark-on-surface-variant mt-1">Zona comercial conocida por sus locales de tecnología y electrónica. Es una referencia en el mapa, no una sucursal de ARG Games.</p>
+    </div>
+    <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-dark-outline-variant">
+      <iframe
+        class="absolute inset-0 h-full w-full border-0"
+        src="https://www.google.com/maps?q=Galeria+Jardin%2C+Florida+537%2C+Buenos+Aires%2C+Argentina&output=embed"
+        title="Mapa de referencia: Galería Jardín, Florida 537, Ciudad Autónoma de Buenos Aires"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
+  <p class="text-xs text-dark-outline">En desarrollo local los correos usan el backend de consola. Para habilitar Gmail, configurá credenciales SMTP privadas en el entorno.</p>
+</main>
+{% endblock %}

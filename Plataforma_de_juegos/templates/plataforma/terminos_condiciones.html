@@ -1,0 +1,42 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Términos y condiciones — ARG Games{% endblock %}
+{% block content %}
+<main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+  <header>
+    <p class="text-xs uppercase tracking-widest text-dark-secondary font-bold">Marco legal · Argentina</p>
+    <h1 class="font-headline text-3xl sm:text-4xl">Términos y condiciones</h1>
+    <p class="text-sm text-dark-on-surface-variant mt-2">Condiciones de uso de la plataforma ARG Games.</p>
+    <p class="text-xs text-dark-on-surface-variant mt-1">Versión 1.1</p>
+  </header>
+  <section class="arg-card p-6 sm:p-8 space-y-5 leading-7 text-dark-on-surface-variant">
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">1. Aceptación y uso</h2>
+      <p>Al acceder o utilizar ARG Games, aceptás estos términos y la <a class="text-dark-secondary underline" href="{% url 'administrador:politica_privacidad' %}">Política de privacidad</a>. Si no estás de acuerdo, no utilices las funciones que requieren una cuenta. Debés utilizar el servicio conforme a la ley y no interferir con su seguridad, disponibilidad ni con los derechos de otras personas.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">2. Cuenta y credenciales</h2>
+      <p>La información de registro debe ser correcta y mantenerse actualizada. Sos responsable de custodiar tu contraseña, de las acciones realizadas desde tu cuenta y de avisar cuanto antes si sospechás un acceso no autorizado. No compartas credenciales ni intentes acceder a cuentas ajenas. ARG Games puede restringir cuentas ante incumplimientos, de acuerdo con la normativa aplicable y los procedimientos de la plataforma.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">3. Catálogo, disponibilidad y stock</h2>
+      <p>Los juegos, builds y ediciones pueden variar o dejar de estar disponibles. La disponibilidad y el stock se confirman al procesar una operación; agregar un artículo al carrito no garantiza su reserva. Los archivos descargables están sujetos a que la build se encuentre publicada y disponible.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">4. Precios y operaciones</h2>
+      <p>Los precios publicados pueden cambiar y su vigencia se verifica al confirmar la operación. En el checkout de demostración local no se procesa ningún pago real. Cuando el pago real esté habilitado, Mercado Pago procesará la transacción y la compra solo se confirmará tras verificar su aprobación; antes de pagar se informarán el importe y la moneda configurada. La disponibilidad de USD depende de la cuenta del vendedor y de la aprobación de Mercado Pago: si la moneda no es admitida, la operación no se completará y no se emitirá la licencia. Las condiciones imperativas de defensa del consumidor prevalecen sobre cualquier disposición de estos términos.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">5. Contenido de desarrolladores</h2>
+      <p>Los desarrolladores son responsables de contar con los derechos necesarios sobre sus juegos, descripciones e imágenes, y de que los archivos enviados no infrinjan la ley ni dañen los sistemas de terceros. Los envíos pueden quedar en revisión antes de su publicación. Una licencia permite el acceso o descarga dentro de las condiciones mostradas en la plataforma; no transfiere la propiedad intelectual del juego.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">6. Servicios de terceros</h2>
+      <p>Algunas funciones, como el mapa de Google Maps o la entrega de correo, dependen de proveedores externos y se rigen también por sus propias condiciones y políticas. ARG Games no controla la disponibilidad de esos servicios.</p>
+    </div>
+    <div>
+      <h2 class="font-headline text-xl text-dark-on-surface">7. Cambios y contacto</h2>
+      <p>Estos términos pueden actualizarse para reflejar cambios del servicio o de la legislación. La versión vigente estará disponible en esta página. Para consultas, utilizá el <a class="text-dark-secondary underline" href="{% url 'administrador:contacto' %}">formulario de contacto</a>.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

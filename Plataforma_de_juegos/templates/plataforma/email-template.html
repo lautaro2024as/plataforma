@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<body style="margin:0;padding:24px;background:#f4f4f5;font-family:Arial,sans-serif;color:#18181b">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:auto;background:#ffffff;border:1px solid #e4e4e7;border-radius:12px">
+    <tr>
+      <td style="padding:24px;background:#18181b;color:#ffffff;border-radius:12px 12px 0 0">
+        <h1 style="margin:0;font-size:22px">Nueva consulta de ARG Games</h1>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:24px">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="8" style="border-collapse:collapse">
+          <tr><th align="left" style="width:150px;border-bottom:1px solid #e4e4e7">Nombre</th><td style="border-bottom:1px solid #e4e4e7">{{ contacto.nombre }}</td></tr>
+          <tr><th align="left" style="border-bottom:1px solid #e4e4e7">Correo</th><td style="border-bottom:1px solid #e4e4e7"><a href="mailto:{{ contacto.email }}">{{ contacto.email }}</a></td></tr>
+          <tr><th align="left" style="border-bottom:1px solid #e4e4e7">Categoría</th><td style="border-bottom:1px solid #e4e4e7">{{ categoria }}</td></tr>
+          <tr><th align="left" style="border-bottom:1px solid #e4e4e7">Referencia</th><td style="border-bottom:1px solid #e4e4e7">{{ referencia|default:"No indicada" }}</td></tr>
+          <tr><th align="left" style="border-bottom:1px solid #e4e4e7">Asunto</th><td style="border-bottom:1px solid #e4e4e7">{{ asunto }}</td></tr>
+        </table>
+        <h2 style="margin:24px 0 8px;font-size:17px">Mensaje</h2>
+        <p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ contacto.mensaje }}</p>
+        <p style="margin-top:24px;color:#71717a;font-size:12px">Recibido el {{ contacto.fecha_envio|date:"d/m/Y H:i" }}</p>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

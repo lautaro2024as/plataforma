@@ -1,0 +1,45 @@
+{% extends 'plataforma/base.html' %}
+{% block title %}Consultas de soporte — ARG Games{% endblock %}
+{% block content %}
+<header class="border-b border-amber-800/60 bg-dark-surface-container-lowest">
+  <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+    <a href="{% url 'dios:dashboard' %}" class="font-headline text-xl text-amber-200">ARG Games / Consultas</a>
+    <nav class="flex gap-4 text-sm"><a href="{% url 'clientes:perfil' %}" class="text-dark-secondary">Mi perfil</a><a href="{% url 'dios:dashboard' %}" class="text-dark-secondary">Modo Dios</a></nav>
+  </div>
+</header>
+<main class="max-w-6xl mx-auto px-4 py-9 space-y-6">
+  <div>
+    <p class="text-xs uppercase tracking-widest text-amber-300 font-bold">Bandeja de entrada</p>
+    <h1 class="font-headline text-3xl">Consultas de soporte</h1>
+    <p class="text-dark-on-surface-variant mt-2">Los mensajes enviados desde Ayuda se guardan aquí y también se notifican por correo.</p>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Total</p><strong class="font-headline text-3xl">{{ consultas|length }}</strong></div>
+    <div class="arg-card p-5"><p class="text-sm text-dark-on-surface-variant">Sin leer</p><strong class="font-headline text-3xl text-amber-300">{{ consultas_no_leidas }}</strong></div>
+  </div>
+  <section class="space-y-4">
+    {% for consulta in consultas %}
+      <article class="arg-card p-5 sm:p-6 {% if not consulta.leida %}border-amber-500/60{% endif %}">
+        <div class="flex flex-wrap justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2"><h2 class="font-headline text-xl">{{ consulta.asunto }}</h2>{% if not consulta.leida %}<span class="rounded-full bg-amber-400/15 px-2 py-1 text-xs font-bold text-amber-300">Nueva</span>{% endif %}</div>
+            <p class="text-sm text-dark-on-surface-variant mt-1">Consulta #{{ consulta.pk }} · {{ consulta.categoria }} · {{ consulta.fecha_creacion|date:"d/m/Y H:i" }}</p>
+          </div>
+          {% if not consulta.leida %}<form method="post" action="{% url 'dios:marcar_consulta_leida' consulta.pk %}">{% csrf_token %}<button class="arg-btn arg-btn-secondary">Marcar leída</button></form>{% endif %}
+        </div>
+        <div class="mt-4 grid sm:grid-cols-2 gap-3 text-sm">
+          <p><span class="text-dark-outline">De:</span> <a class="text-dark-secondary" href="mailto:{{ consulta.remitente }}">{{ consulta.remitente }}</a>{% if consulta.usuario %}<span class="text-dark-on-surface-variant"> · cuenta {{ consulta.usuario.username }}</span>{% endif %}</p>
+          {% if consulta.referencia %}<p><span class="text-dark-outline">Referencia:</span> {{ consulta.referencia }}</p>{% endif %}
+        </div>
+        <p class="mt-4 rounded-xl bg-dark-background p-4 whitespace-pre-line break-words">{{ consulta.mensaje }}</p>
+      </article>
+    {% empty %}
+      <div class="arg-card p-12 text-center">
+        <span class="material-symbols-outlined text-5xl text-dark-outline">inbox</span>
+        <h2 class="font-headline text-xl mt-3">Todavía no hay consultas</h2>
+        <p class="text-dark-on-surface-variant mt-2">Los mensajes del formulario de soporte aparecerán aquí.</p>
+      </div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

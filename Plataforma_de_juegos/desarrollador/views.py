@@ -38,12 +38,12 @@ def publicar_juego(request):
 
     game = form.save(commit=False)
     game.desarrollador = profile
-    game.estado = "publicado"
+    game.estado = "cuarentena"
     if not game.precio_original:
         game.precio_original = game.precio
     game.save()
 
-    messages.success(request, f'"{game.titulo}" fue publicado en la tienda.')
+    messages.success(request, f'"{game.titulo}" quedó enviado a revisión.')
     return redirect("/?view=dev")
 
 

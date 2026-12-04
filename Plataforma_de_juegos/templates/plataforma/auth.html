@@ -1,35 +1,196 @@
-{% extends "plataforma/base.html" %}
+{% extends 'plataforma/base.html' %}
 {% load static %}
-{% block title %}ARG GAMES - Autenticación{% endblock %}
-
+{% block title %}ARG Games — Acceso{% endblock %}
 {% block content %}
-<header class="sticky top-0 z-40 backdrop-blur-xl bg-slate-900/90 border-b border-slate-800/80">
-  <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
-    <a href="{% url 'administrador:catalogo' %}" class="flex items-center gap-3"><div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-600 flex items-center justify-center text-slate-950 text-xl font-black">N</div><div><div class="text-xl font-black tracking-wider text-white">ARG GAMES</div><div class="text-[10px] text-slate-400 font-semibold tracking-widest uppercase">Digital Marketplace</div></div></a>
-    <a href="{% url 'administrador:catalogo' %}" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold hover:bg-slate-700">Volver a tienda</a>
-  </div>
+
+<main class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- COLUMNA IZQUIERDA (45%): Formulario unificado de Inicio y Registro + Roles -->
+<section class="lg:col-span-5 bg-dark-surface-container-lowest flex flex-col justify-between p-gutter-lg lg:p-gutter-xl border-r border-dark-outline-variant">
+<div class="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
+<!-- Cabecera de marca ARG Games -->
+<header class="flex items-center justify-between gap-gutter-md">
+<div class="flex items-center gap-gutter-sm">
+<img alt="Logo de ARG Games" class="w-11 h-11 rounded-md object-cover border border-dark-outline-variant" src="{% static 'images/arg-games-logo.webp' %}"/>
+<div class="flex flex-col">
+<span class="font-headline text-title-md text-dark-on-surface leading-none" data-design-text-token="title-md">ARG Games</span>
+<span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Tienda anime e indie</span>
+</div>
+</div>
+<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-dark-surface-container text-dark-secondary">
+<span aria-hidden="true" class="material-symbols-outlined text-label-lg">auto_awesome</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Edición Anime</span>
+</span>
 </header>
-<main class="relative z-10 max-w-xl mx-auto px-4 py-10 w-full">
-  {% if messages %}<div class="space-y-2 mb-5">{% for message in messages %}<div class="glass-panel rounded-xl px-4 py-3 text-xs font-semibold {% if message.tags == 'success' %}text-emerald-200 border border-emerald-500/30 bg-emerald-500/10{% elif message.tags == 'error' %}text-red-200 border border-red-500/30 bg-red-500/10{% elif message.tags == 'warning' %}text-amber-200 border border-amber-500/30 bg-amber-500/10{% else %}text-cyan-100 border border-cyan-500/20 bg-cyan-500/10{% endif %}">{{ message }}</div>{% endfor %}</div>{% endif %}
-  <div class="glass-panel rounded-3xl p-6 sm:p-8">
-    <div class="flex border-b border-slate-800 mb-6 text-sm font-semibold">
-      <a href="?tab=login" class="flex-1 text-center pb-3 {% if tab == "login" %}text-cyan-400 border-b-2 border-cyan-400{% else %}text-slate-400{% endif %}">Iniciar sesión</a>
-      <a href="?tab=regUser" class="flex-1 text-center pb-3 {% if tab == "regUser" %}text-emerald-400 border-b-2 border-emerald-400{% else %}text-slate-400{% endif %}">Crear usuario</a>
-      <a href="?tab=regDev" class="flex-1 text-center pb-3 {% if tab == "regDev" %}text-purple-400 border-b-2 border-purple-400{% else %}text-slate-400{% endif %}">Developer</a>
-    </div>
-    {% if tab == "login" %}
-      <h1 class="text-3xl font-black text-white">Bienvenido de nuevo</h1>
-      <p class="text-sm text-slate-400 mt-2 mb-6">Entrá con el correo y contraseña de tu cuenta.</p>
-      <form method="post" action="{% url 'clientes:login' %}" class="space-y-4">{% csrf_token %}<input name="email" type="email" required placeholder="Correo" class="w-full glass-input rounded-xl px-4 py-3"><input name="password" type="password" required placeholder="Contraseña" class="w-full glass-input rounded-xl px-4 py-3"><button class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-black">Iniciar sesión</button></form>
-    {% elif tab == "regUser" %}
-      <h1 class="text-3xl font-black text-white">Crear cuenta</h1>
-      <p class="text-sm text-slate-400 mt-2 mb-6">Tu cuenta de jugador quedará lista para comprar y usar la biblioteca.</p>
-      <form method="post" action="{% url 'clientes:registro_usuario' %}" class="space-y-4">{% csrf_token %}<input name="name" type="text" required placeholder="Gamertag" class="w-full glass-input rounded-xl px-4 py-3"><input name="email" type="email" required placeholder="Correo" class="w-full glass-input rounded-xl px-4 py-3"><input name="fecha_nacimiento" type="date" class="w-full glass-input rounded-xl px-4 py-3"><input name="password" type="password" required placeholder="Contraseña" class="w-full glass-input rounded-xl px-4 py-3"><button class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-black">Crear cuenta</button></form>
-    {% else %}
-      <h1 class="text-3xl font-black text-white">Registrar desarrollador</h1>
-      <p class="text-sm text-slate-400 mt-2 mb-6">Creá un perfil para publicar tus propios juegos.</p>
-      <form method="post" action="{% url 'clientes:registro_desarrollador' %}" class="space-y-4">{% csrf_token %}<input name="studio" type="text" required placeholder="Estudio / desarrollador" class="w-full glass-input rounded-xl px-4 py-3"><input name="email" type="email" required placeholder="Correo" class="w-full glass-input rounded-xl px-4 py-3"><input name="tax_id" type="text" placeholder="Tax ID" class="w-full glass-input rounded-xl px-4 py-3"><input name="password" type="password" required placeholder="Contraseña" class="w-full glass-input rounded-xl px-4 py-3"><button class="w-full py-3 rounded-xl bg-purple-600 text-white font-black">Registrarme como developer</button></form>
-    {% endif %}
-  </div>
+<!-- Título y subtítulo -->
+<div class="flex flex-col gap-gutter-xs">
+<h1 class="font-headline text-headline-lg text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+            Bienvenido a ARG Games
+          </h1>
+<p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md" id="auth-subtitle">
+            Entra a tu biblioteca o publica tus propios títulos en ARG Games.
+          </p>
+</div>
+<!-- Tabs: Iniciar sesión / Crear cuenta -->
+<div class="w-full" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+<div aria-label="Modo de acceso" class="grid grid-cols-2 gap-gutter-xs p-1 rounded-md bg-dark-surface-container" role="tablist">
+<button aria-controls="panel-login" aria-selected="true" class="py-2.5 px-gutter-md rounded-sm bg-dark-surface-container-lowest text-dark-tertiary shadow-sm transition-colors duration-state-change cursor-pointer" id="tab-login" role="tab" tabindex="0" type="button">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Iniciar sesión</span>
+</button>
+<button aria-controls="panel-register" aria-selected="false" class="py-2.5 px-gutter-md rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change cursor-pointer" id="tab-register" role="tab" tabindex="-1" type="button">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Crear cuenta</span>
+</button>
+</div>
+</div>
+<!-- Selector visual de roles normales (Usuario, Desarrollador, Admin) + botón oculto Dios -->
+<div id="role-selector" class="{% if tab == 'regUser' or tab == 'regDev' or tab == 'register' %}hidden {% endif %}flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Selecciona tu rol</span>
+</div>
+<div aria-label="Rol de cuenta" class="grid grid-cols-2 gap-gutter-sm items-stretch" role="radiogroup">
+<!-- Rol: Usuario normal -->
+<button aria-checked="{% if developer_registration %}false{% else %}true{% endif %}" class="role-card h-full p-gutter-md rounded-md bg-dark-surface-container-lowest {% if developer_registration %}border border-dark-outline-variant hover:border-dark-primary hover:bg-dark-surface-container-low{% else %}border-2 border-dark-primary{% endif %} text-left transition-colors duration-state-change flex flex-col gap-gutter-xs cursor-pointer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-role="usuario" role="radio" type="button">
+<div class="flex items-center justify-between w-full">
+<span aria-hidden="true" class="material-symbols-outlined {% if developer_registration %}text-dark-on-surface-variant{% else %}text-dark-tertiary{% endif %} text-title-md">sports_esports</span>
+<span class="role-dot w-2 h-2 rounded-full {% if developer_registration %}bg-transparent{% else %}bg-dark-primary{% endif %}"></span>
+</div>
+<span class="font-label text-label-lg {% if developer_registration %}text-dark-on-surface{% else %}text-dark-tertiary{% endif %}" data-design-text-token="label-lg">Usuario</span>
+<span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Juega y opina</span>
+</button>
+<!-- Rol: Desarrollador -->
+<button aria-checked="{% if developer_registration %}true{% else %}false{% endif %}" class="role-card h-full p-gutter-md rounded-md bg-dark-surface-container-lowest {% if developer_registration %}border-2 border-dark-primary{% else %}border border-dark-outline-variant hover:border-dark-primary hover:bg-dark-surface-container-low{% endif %} text-left transition-colors duration-state-change flex flex-col gap-gutter-xs cursor-pointer" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-role="desarrollador" role="radio" type="button">
+<div class="flex items-center justify-between w-full">
+<span aria-hidden="true" class="material-symbols-outlined {% if developer_registration %}text-dark-tertiary{% else %}text-dark-on-surface-variant{% endif %} text-title-md">code</span>
+<span class="role-dot w-2 h-2 rounded-full {% if developer_registration %}bg-dark-primary{% else %}bg-transparent{% endif %}"></span>
+</div>
+<span class="font-label text-label-lg {% if developer_registration %}text-dark-tertiary{% else %}text-dark-on-surface{% endif %}" data-design-text-token="label-lg">Desarrollador</span>
+<span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">Sube juegos</span>
+</button>
+</div>
+<!-- Panel secreto para Clave Maestra Dios (oculto por defecto) -->
+</div>
+<!-- PANEL 1: INICIAR SESIÓN -->
+<form action="{% url 'clientes:login' %}" aria-labelledby="tab-login" class="flex flex-col gap-gutter-md" id="panel-login" method="post" role="tabpanel" tabindex="0">{% csrf_token %}{% if next_url %}<input name="next" type="hidden" value="{{ next_url }}"/>{% endif %}
+<label class="flex flex-col gap-gutter-xs w-full" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg" id="login-email-label">Correo electrónico</span>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-dark-outline text-title-md pointer-events-none">mail</span>
+<input class="w-full pl-10 pr-gutter-md py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="login-email" inputmode="email" name="email" placeholder="tu@arggames.com" required="" type="email"/>
+</div>
+</label>
+<label class="flex flex-col gap-gutter-xs w-full" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Contraseña</span>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-dark-outline text-title-md pointer-events-none">lock</span>
+<input autocomplete="current-password" class="w-full pl-10 pr-10 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="login-password" name="password" placeholder="Tu contraseña secreta" required="" type="password"/>
+<button aria-label="Mostrar contraseña" class="toggle-pw absolute right-3 text-dark-outline hover:text-dark-on-surface cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+</div>
+</label>
+<div class="flex items-center justify-between gap-gutter-sm">
+<label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+<input checked="" class="rounded-sm border-dark-outline-variant text-dark-tertiary focus:ring-dark-primary" name="remember_me" type="checkbox"/>
+<span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Recordar sesión</span>
+</label>
+<span class="font-label text-label-sm text-dark-on-surface-variant">Soporte disponible para cuentas registradas</span>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary active:scale-95 transition-colors duration-state-change ease-state-change cursor-pointer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" id="login-submit-btn" type="submit">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Entrar como Usuario</span>
+</button>
+</form>
+<!-- PANEL 2: CREAR CUENTA (oculto por defecto) -->
+<form action="{% if developer_registration %}{% url 'clientes:registro_desarrollador' %}{% else %}{% url 'clientes:registro_usuario' %}{% endif %}" aria-labelledby="tab-register" class="hidden flex flex-col gap-gutter-md" data-user-action="{% url 'clientes:registro_usuario' %}" data-developer-action="{% url 'clientes:registro_desarrollador' %}" data-initial-role="{% if developer_registration %}desarrollador{% else %}usuario{% endif %}" id="panel-register" method="post" role="tabpanel" tabindex="0">{% csrf_token %}
+<input id="register-account-type" name="account_type" type="hidden" value="{% if developer_registration %}desarrollador{% else %}usuario{% endif %}"/>
+<label class="{% if developer_registration %}hidden {% endif %}flex flex-col gap-gutter-xs w-full" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" id="register-name-field">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg" id="register-name-label">Nombre de usuario</span>
+<input class="w-full px-gutter-md py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="register-name" name="name" placeholder="Ej. SakuraPlayer99" {% if not developer_registration %}required{% else %}disabled{% endif %} type="text"/>
+</label>
+<label class="flex flex-col gap-gutter-xs w-full">
+<div class="flex items-center justify-between gap-gutter-sm">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Edad</span>
+<span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm" id="register-age-badge">Requerida para filtro +18</span>
+</div>
+<input class="w-full px-gutter-md py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="register-age" name="fecha_nacimiento" placeholder="Fecha de nacimiento" required="required" type="date"/>
+<span class="font-body text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm" id="register-age-hint">Si eres menor de 18 años, ocultaremos automáticamente los juegos NSFW.</span>
+</label>
+<!-- Campo condicional para Desarrollador o Admin -->
+<label class="{% if not developer_registration %}hidden {% endif %}flex flex-col gap-gutter-xs w-full" id="register-extra-field">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg" id="register-extra-label">Nombre del estudio o creador</span>
+<input class="w-full px-gutter-md py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="register-extra-input" name="studio" placeholder="Ej. Studio Kaze" {% if developer_registration %}required{% endif %} type="text"/>
+</label>
+<label class="flex flex-col gap-gutter-xs w-full" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Correo electrónico</span>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-dark-outline text-title-md pointer-events-none">mail</span>
+<input class="w-full pl-10 pr-gutter-md py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="register-email" inputmode="email" name="email" placeholder="tu@arggames.com" required="" type="email"/>
+</div>
+</label>
+<label class="flex flex-col gap-gutter-xs w-full" data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password">
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">Contraseña</span>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-dark-outline text-title-md pointer-events-none">lock</span>
+<input autocomplete="new-password" class="w-full pl-10 pr-10 py-2.5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface font-body text-body-md placeholder:text-dark-outline focus:border-dark-primary focus:ring-2 focus:ring-dark-primary/20 transition-colors duration-state-change" id="register-password" name="password" placeholder="Mínimo 8 caracteres" required="" type="password"/>
+<button aria-label="Mostrar contraseña" class="toggle-pw absolute right-3 text-dark-outline hover:text-dark-on-surface cursor-pointer" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-title-md">visibility</span>
+</button>
+</div>
+</label>
+<div class="flex flex-col gap-gutter-sm text-sm text-dark-on-surface-variant">
+<label class="flex items-start gap-2">
+<input class="mt-1 rounded border-dark-outline-variant text-dark-primary focus:ring-dark-primary" name="acepta_terminos" required type="checkbox"/>
+<span>Leí y acepto los <a class="text-dark-tertiary underline" href="{% url 'administrador:terminos_condiciones' %}" rel="noopener noreferrer" target="_blank">Términos y condiciones</a>.</span>
+</label>
+<label class="flex items-start gap-2">
+<input class="mt-1 rounded border-dark-outline-variant text-dark-primary focus:ring-dark-primary" name="acepta_privacidad" required type="checkbox"/>
+<span>Leí la <a class="text-dark-tertiary underline" href="{% url 'administrador:politica_privacidad' %}" rel="noopener noreferrer" target="_blank">Política de privacidad</a> y doy mi consentimiento informado para el tratamiento de mis datos según lo allí explicado.</span>
+</label>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-dark-primary text-dark-on-primary hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary active:scale-95 transition-colors duration-state-change ease-state-change cursor-pointer" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" id="register-submit-btn" type="submit">
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Crear cuenta de {% if developer_registration %}Desarrollador{% else %}Usuario{% endif %}</span>
+</button>
+<p class="text-xs text-dark-on-surface-variant">Los roles de administración y Modo Dios no se pueden crear desde el registro; se asignan de forma segura desde el servidor.</p>
+{% if not developer_registration %}<p class="text-sm text-dark-on-surface-variant">¿Sos desarrollador indie? <a class="text-dark-tertiary hover:underline" href="{% url 'clientes:auth' %}?tab=regDev&amp;role=desarrollador">Creá una cuenta de desarrollador</a>.</p>{% endif %}
+</form>
+<!-- Mensaje de confirmación interactivo -->
+<div class="hidden p-gutter-md rounded-md bg-dark-surface-container border border-dark-primary flex items-center gap-gutter-sm" id="auth-feedback" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-dark-tertiary text-title-md">check_circle</span>
+<span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md" id="auth-feedback-text"></span>
+</div>
+</div>
+<!-- Pie de página limpio -->
+<footer class="w-full max-w-md mx-auto pt-gutter-lg flex items-center justify-between text-dark-on-surface-variant">
+<span class="font-body text-label-sm" data-design-text-token="label-sm">© 2026 ARG Games</span>
+<span class="font-body text-label-sm" data-design-text-token="label-sm">Catálogo abierto • Cualquier género</span>
+</footer>
+</section>
+<!-- COLUMNA DERECHA (55%): Panel ilustrado interactivo con la waifu mascota -->
+<section class="lg:col-span-7 bg-dark-surface-container-low p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg" id="showcase-panel">
+<!-- Barra superior del showcase -->
+<div class="flex items-center justify-between gap-gutter-md">
+<div class="inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant shadow-sm" id="showcase-role-badge">
+<span aria-hidden="true" class="material-symbols-outlined text-dark-secondary text-title-md" id="showcase-role-icon">sports_esports</span>
+<span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg" id="showcase-role-label">Modo Jugador • Waifu Guide</span>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<span class="font-mono text-mono-md text-dark-on-surface-variant" data-design-text-token="mono-md">v2.4 • STOREFRONT</span>
+</div>
+</div>
+<!-- Contenedor central ampliado de la waifu mascota (imagen estática) -->
+<div class="flex-1 flex items-center justify-center my-auto">
+<div class="relative w-full max-w-xl rounded-xl overflow-hidden bg-dark-surface-container-lowest border border-dark-outline-variant shadow-md aspect-[3/4] max-h-[760px]">
+<img alt="Mascota waifu de ARG Games dando la bienvenida" class="w-full h-full object-cover select-none" id="waifu-showcase-img" src="{% static 'images/waifu-guide.webp' %}"/>
+</div>
+</div>
+<!-- Pie del panel derecho -->
+<div class="flex items-center justify-between text-dark-on-surface-variant">
+<span class="font-body text-label-sm" data-design-text-token="label-sm">Ilustración inspirada en tu boceto de personaje</span>
+<span class="font-body text-label-sm" data-design-text-token="label-sm">Servidores activos • Latam &amp; Global</span>
+</div>
+</section>
 </main>
+
 {% endblock %}
+
+
+
+

@@ -18,5 +18,8 @@ urlpatterns = [
     path("carrito/agregar/<int:game_id>/", views.carrito_agregar, name="carrito_agregar"),
     path("carrito/eliminar/<int:index>/", views.carrito_eliminar, name="carrito_eliminar"),
     path("carrito/checkout/", views.checkout, name="checkout"),
+    path("mercadopago/retorno/", views.mercadopago_return, name="mercadopago_return"),
+    path("mercadopago/webhook/", views.mercadopago_webhook, name="mercadopago_webhook"),
     path("biblioteca/clave/<int:game_id>/", views.generar_clave, name="generar_clave"),
+    path("biblioteca/descargar/<int:game_id>/", views.descargar_juego, name="descargar_juego"),
 ]
